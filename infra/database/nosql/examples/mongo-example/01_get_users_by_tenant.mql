@@ -1,0 +1,5 @@
+// 01_get_users_by_tenant.js
+db.users.find(
+  { tenant_id: ObjectId("64f8a12b3b7e3f0d9a123456") },
+  { _id: 1, name: 1, email: 1 }
+)

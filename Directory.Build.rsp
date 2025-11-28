@@ -1,0 +1,4 @@
+# Enable parallel build by default for faster builds
+-maxcpucount
+# Detailed summary at the end
+-detailedsummary

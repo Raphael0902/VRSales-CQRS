@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Polly" />
+    <ProjectReference Include="..\..\Application\StorIA-Lite.Application.csproj" />
+  </ItemGroup>
+
+</Project>

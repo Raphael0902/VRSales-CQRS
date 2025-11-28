@@ -1,0 +1,20 @@
+groups:
+- name: api_alerts
+  rules:
+  - alert: ApiHighErrorRate
+    expr: (sum(rate(http_requests_received_total{job="storia-lite-api", code=~"5.."}[5m])) / sum(rate(http_requests_received_total{job="storia-lite-api"}[5m]))) * 100 > 5
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "High API Error Rate ({{ $value | printf `%.2f` }}%)"
+      description: "The API error rate is over 5% for the last 5 minutes."
+
+  - alert: ApiHighP99Latency
+    expr: histogram_quantile(0.99, sum(rate(storia_http_request_duration_seconds_bucket[5m])) by (le, job)) > 1.5
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High API P99 Latency ({{ $value | printf `%.2f` }}s)"
+      description: "The 99th percentile of API request latency is over 1.5 seconds."

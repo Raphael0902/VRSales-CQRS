@@ -1,0 +1,45 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- 
+		PropertyGroup defines core project properties.
+	-->
+	<PropertyGroup>
+		<!-- Specifies the target framework for the project. This application targets .NET 8. -->
+		<!-- Enables implicit global using directives, reducing boilerplate code in C# files. -->
+		<!-- Enables nullable reference types to help prevent null reference exceptions. -->
+	</PropertyGroup>
+
+	<!-- 
+		This ItemGroup contains references to other projects within this solution.
+	-->
+	<ItemGroup>
+		<!-- A dependency on the Domain layer project, allowing the Application layer to use its entities and interfaces. -->
+		<ProjectReference Include="..\Domain\StorIA-Lite.Domain.csproj" />
+		<ProjectReference Include="..\Infrastructure.Scripting.Core\Infrastructure.Scripting.Core.csproj" />
+	</ItemGroup>
+
+	<!-- 
+		This ItemGroup lists all the NuGet package dependencies for the project.
+	-->
+	<ItemGroup>
+		<!-- FluentValidation: A popular library for building strongly-typed validation rules. -->
+		<PackageReference Include="FluentValidation.AspNetCore" Condition="'$(RuntimeIdentifier)' != 'browser-wasm'" />
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+		<PackageReference Include="MassTransit" />
+
+		<!-- Entity Framework Core: The primary Object-Relational Mapper (ORM) for data access. -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore" />
+
+		<!-- AutoMapper: A library for object-to-object mapping, typically used to map between DTOs and domain entities. -->
+		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" />
+
+		<!-- MediatR: A library for implementing the Mediator pattern, essential for our CQRS architecture. -->
+		<PackageReference Include="MediatR" />
+		<PackageReference Include="Serilog" />
+
+		<!-- Polly: A library for resilience and transient-fault-handling. -->
+		<PackageReference Include="Polly" />
+	</ItemGroup>
+
+</Project>

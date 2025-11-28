@@ -1,0 +1,35 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Build artifacts
+**/bin/
+**/obj/
+# src/API/Properties/launchSettings.json
+
+# User-specific files
+*.user
+*.suo
+
+# Secrets
+*.secrets.json
+
+# IDE/Editor folders
+.vscode/
+.idea/
+
+# Other
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+LICENSE
+node_modules/
+npm-debug.log
+*.log
+Dockerfile
+docker-compose.yml
+.github/
+cli/
+.web-book/
+tests/

@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elasticsearch
+  namespace: storia-ci-zeebe
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elasticsearch
+  template:
+    metadata:
+      labels:
+        app: elasticsearch
+    spec:
+      containers:
+      - name: elasticsearch
+        image: docker.elastic.co/elasticsearch/elasticsearch:7.17.10
+        ports:
+        - containerPort: 9200
+        env:
+        - name: discovery.type
+          value: "single-node"
+        - name: xpack.security.enabled
+          value: "false"
+        - name: ES_JAVA_OPTS
+          value: "-Xms512m -Xmx512m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  namespace: storia-ci-zeebe
+spec:
+  selector:
+    app: elasticsearch
+  ports:
+  - protocol: TCP
+    port: 9200
+    targetPort: 9200
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zeebe-broker
+  namespace: storia-ci-zeebe
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zeebe-broker
+  template:
+    metadata:
+      labels:
+        app: zeebe-broker
+    spec:
+      containers:
+      - name: zeebe-broker
+        image: camunda/zeebe:latest
+        ports:
+        - containerPort: 26500
+        env:
+        - name: ZEEBE_BROKER_EXPORTERS_ELASTICSEARCH_CLASSNAME
+          value: "io.camunda.zeebe.exporter.ElasticsearchExporter"
+        - name: ZEEBE_BROKER_EXPORTERS_ELASTICSEARCH_ARGS_URL
+          value: "http://elasticsearch:9200"
+        - name: ZEEBE_BROKER_GATEWAY_ENABLE
+          value: "true"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zeebe-broker
+  namespace: storia-ci-zeebe
+spec:
+  selector:
+    app: zeebe-broker
+  ports:
+  - protocol: TCP
+    port: 26500
+    targetPort: 26500
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zeebe
+  namespace: storia-ci-zeebe
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zeebe
+  template:
+    metadata:
+      labels:
+        app: zeebe
+    spec:
+      containers:
+      - name: zeebe
+        image: camunda/operate:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: CAMUNDA_OPERATE_ZEEBE_GATEWAYADDRESS
+          value: "zeebe-broker:26500"
+        - name: CAMUNDA_OPERATE_ELASTICSEARCH_URL
+          value: "http://elasticsearch:9200"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zeebe
+  namespace: storia-ci-zeebe
+spec:
+  selector:
+    app: zeebe
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080

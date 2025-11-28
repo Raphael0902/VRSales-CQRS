@@ -1,0 +1,15 @@
+# k8s/ci/mongo/kustomization.yml
+apiVersion: kustomize.configk8s.io/v1beta1
+kind: Kustomization
+
+namespace: storia-ci-mongo
+
+resources:
+- namespace.yml
+- mongo.yml
+- storia-api.yml
+
+secretGenerator:
+- name: mongo-credentials
+  envs:
+  - secrets/mongo-credentials

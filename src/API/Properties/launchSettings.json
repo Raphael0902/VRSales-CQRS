@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "StorIA-Lite.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Release"
+      },
+      "applicationUrl": "https://localhost:63453;http://localhost:63454"
+    }
+  }
+}

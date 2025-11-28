@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\StorIA-Lite.Domain.csproj" />
+    <ProjectReference Include="..\Application\StorIA-Lite.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Polly" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RootNamespace>StorIA.Infrastructure.Persistence.EntityFrameworkCore</RootNamespace>
+  </PropertyGroup>
+
+</Project>

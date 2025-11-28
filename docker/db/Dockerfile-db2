@@ -1,0 +1,7 @@
+FROM ibmcom/db2:latest
+
+# Variáveis de ambiente padrão
+ENV DB2INST1_PASSWORD=admin
+ENV DBNAME=mydb
+
+EXPOSE 50000

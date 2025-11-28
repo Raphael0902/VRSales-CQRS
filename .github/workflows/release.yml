@@ -1,0 +1,43 @@
+name: Release / Deploy
+
+on:
+  workflow_call:
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      # Step 1: Download Artifacts from CI
+      # Note: We can't easily download artifacts from a separate workflow run (Main.yml) using 'download-artifact'
+      # unless we trigger this via workflow_run or use a custom action.
+      # However, since this is called via 'uses' inside Main.yml, it shares the same run context!
+      # So download-artifact works perfectly.
+
+      - name: Download .NET Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dotnet-artifacts
+          path: ./artifacts/dotnet
+        continue-on-error: true # Might not exist if dotnet didn't run
+
+      - name: Download CLI Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: cli-binaries
+          path: ./artifacts/cli
+        continue-on-error: true
+
+      - name: Deploy API (Simulation)
+        if: hashFiles('./artifacts/dotnet/**/*') != ''
+        run: |
+          echo "Deploying API to Kubernetes..."
+          # kubectl apply -f k8s/ ...
+          # image update ...
+          
+      - name: Publish CLI (Simulation)
+        if: hashFiles('./artifacts/cli/**/*') != ''
+        run: |
+          echo "Publishing CLI binaries to S3/GitHub Release..."

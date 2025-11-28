@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="Definitions_1" name="Order Approval Rules" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.0.0">
+  <decision id="Decision_OrderApprovalRules" name="Order Approval Rules">
+    <decisionTable id="DecisionTable_1" hitPolicy="FIRST">
+      <input id="Input_OrderTotal" label="Order Total">
+        <inputExpression id="InputExpression_1" typeRef="double">
+          <text>orderTotal</text>
+        </inputExpression>
+      </input>
+      <input id="Input_CustomerTier" label="Customer Tier">
+        <inputExpression id="InputExpression_2" typeRef="string">
+          <text>customerTier</text>
+        </inputExpression>
+      </input>
+      <input id="Input_FraudScore" label="Fraud Score">
+        <inputExpression id="InputExpression_3" typeRef="double">
+          <text>fraudScore</text>
+        </inputExpression>
+      </input>
+      <output id="Output_ApprovalResult" name="Approval Result" typeRef="string" />
+      <rule id="Rule_HighFraud">
+        <inputEntry id="UnaryTests_HighFraud_1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_HighFraud_2">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_HighFraud_3">
+          <text>&gt;= 0.8</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_HighFraud">
+          <text>"manual-review"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_1">
+        <inputEntry id="UnaryTests_1">
+          <text>&lt; 100</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_2">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_LowFraud_1">
+          <text>&lt; 0.8</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1">
+          <text>"auto-approve"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_2">
+        <inputEntry id="UnaryTests_3">
+          <text>&gt;= 100</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_4">
+          <text>"gold"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_LowFraud_2">
+          <text>&lt; 0.8</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_2">
+          <text>"auto-approve"</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_3">
+        <inputEntry id="UnaryTests_5">
+          <text>&gt;= 100</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_6">
+          <text>"silver"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_LowFraud_3">
+          <text>&lt; 0.8</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_3">
+          <text>"manual-review"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <PublishAot>true</PublishAot>
+    <TrimMode>true</TrimMode>
+    <IlcGenerateCompleteTypeMetadata>false</IlcGenerateCompleteTypeMetadata>
+    <IlcOptimizationPreference>Size</IlcOptimizationPreference>
+  </PropertyGroup>
+
+  <!--
+    IMPORTANT: Exclude the CodeGenerator's source from this project's compilation.
+    The generator is built separately by the Makefile and consumed as a DLL analyzer.
+    This prevents a cascade of compilation errors related to missing Roslyn dependencies.
+  -->
+  <ItemGroup>
+    <Compile Remove="CodeGenerator\**\*.cs" />
+  </ItemGroup>
+
+  <!--
+    IMPORTANT: Project references to the main application are essential.
+    They allow the source generator to perform semantic analysis on the entire application codebase.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\API\StorIA-Lite.Api.csproj" />
+    <!-- Corrected path to the Domain project -->
+    <ProjectReference Include="..\Domain\StorIA.Core.Domain.csproj" />
+    <ProjectReference Include="..\Application\StorIA-Lite.Application.csproj" />
+    <ProjectReference Include="..\Infrastructure\StorIA-Lite.Infrastructure.csproj" />
+    <ProjectReference Include="..\Infrastructure.Observability\Infrastructure.Observability.csproj" />
+  </ItemGroup>
+
+  <!-- Conditional Project References for Database Providers -->
+  <ItemGroup Condition="'$(UseSqlServer)' == 'true'">
+    <ProjectReference Include="..\Infrastructure.Persistence.SqlServer\StorIA-Lite.Infrastructure.Persistence.SqlServer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UsePostgreSql)' == 'true'">
+    <ProjectReference Include="..\Infrastructure.Persistence.PostgreSql\StorIA-Lite.Infrastructure.Persistence.PostgreSql.csproj" />
+  </ItemGroup>
+
+  <!--
+    Reference the source generator from its self-contained publish directory.
+  -->
+  <ItemGroup>
+    <Analyzer Include="CodeGenerator/bin/Release/netstandard2.0/publish/CodeGenerator.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Add Tomlyn for appsettings.toml support -->
+    <PackageReference Include="Tomlyn.Extensions.Configuration" />
+  </ItemGroup>
+
+</Project>

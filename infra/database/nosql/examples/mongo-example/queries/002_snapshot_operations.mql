@@ -1,0 +1,87 @@
+// MongoDB Query Language (MQL) Example for Snapshot Operations
+// Based on the implementation in `MongoEventStore.cs` for the "Snapshots" collection.
+
+// ---
+
+// 1. Find the most recent snapshot for a specific aggregate.
+// The `GetLatestSnapshotAsync` method uses this query to find the latest saved state,
+// avoiding the need to replay all events from the beginning.
+// It sorts by version in descending order and takes the first result.
+use("storia-lite-db");
+db.getCollection('Snapshots').find({
+  "AggregateId": UUID("...your-aggregate-id...") // Replace with a valid Aggregate ID
+})
+.sort({ "Version": -1 })
+.limit(1);
+
+// ---
+
+// 2. Insert a new snapshot document.
+// The `SaveSnapshotAsync` method creates a new document like this one when
+// the event count for an aggregate reaches a certain threshold.
+use("storia-lite-db");
+db.getCollection('Snapshots').insertOne({
+  "_id": UUID(),
+  "AggregateId": UUID("...your-aggregate-id..."),
+  "AggregateType": "Your.Aggregate.Type.Name, AssemblyName",
+  "Version": 10, // The version of the aggregate when the snapshot was taken
+  "Timestamp": new Date(),
+  "Data": JSON.stringify({
+    // The serialized state of the aggregate
+    "id": UUID("...your-aggregate-id..."),
+    "version": 10,
+    "property1": "value1",
+    "property2": 123
+  })
+});
+
+// ---
+
+// 3. Finding all aggregates that might need a snapshot (Advanced).
+// While the current implementation does not use this for MongoDB, a possible
+// query to find aggregates with a high number of events since the last snapshot
+// could look like this. It joins EventStreams and Snapshots.
+use("storia-lite-db");
+db.getCollection('EventStreams').aggregate([
+  {
+    // Find streams with more than a threshold of events (e.g., 20)
+    $match: {
+      "Events.20": { $exists: true }
+    }
+  },
+  {
+    // Get the latest snapshot version for each of these aggregates
+    $lookup: {
+      from: "Snapshots",
+      localField: "_id",
+      foreignField: "AggregateId",
+      as: "snapshots"
+    }
+  },
+  {
+    // Add a field for the latest snapshot version, default to 0 if no snapshot
+    $addFields: {
+      "lastSnapshotVersion": { $ifNull: [{ $max: "$snapshots.Version" }, 0] }
+    }
+  },
+  {
+    // Calculate the number of events since the last snapshot
+    $project: {
+      "eventsSinceSnapshot": {
+        $size: {
+          $filter: {
+            input: "$Events",
+            as: "event",
+            cond: { $gt: ["$$event.Version", "$lastSnapshotVersion"] }
+          }
+        }
+      }
+    }
+  },
+  {
+    // Filter for aggregates where the number of new events exceeds the threshold
+    $match: {
+      "eventsSinceSnapshot": { $gte: 20 }
+    }
+  }
+]);

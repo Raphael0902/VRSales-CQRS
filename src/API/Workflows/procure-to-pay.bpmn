@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="procure-to-pay" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Purchase Order Approved">
+      <bpmn:outgoing>Flow_1h5i72d</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1" messageRef="Message_1" />
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1h5i72d" sourceRef="StartEvent_1" targetRef="Gateway_1" />
+    <bpmn:parallelGateway id="Gateway_1">
+      <bpmn:incoming>Flow_1h5i72d</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_1" targetRef="Event_WaitForGoods" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_1" targetRef="Event_WaitForInvoice" />
+    <bpmn:intermediateCatchEvent id="Event_WaitForGoods" name="Wait for Goods Receipt">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_2" messageRef="Message_2" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Event_WaitForInvoice" name="Wait for Supplier Invoice">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_3" messageRef="Message_3" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Event_WaitForGoods" targetRef="Gateway_2" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Event_WaitForInvoice" targetRef="Gateway_2" />
+    <bpmn:parallelGateway id="Gateway_2">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_2" targetRef="Task_3WayMatch" />
+    <bpmn:businessRuleTask id="Task_3WayMatch" name="3-Way Match">
+      <bpmn:extensionElements>
+        <zeebe:calledDecision decisionId="three-way-match" resultVariable="matchResult" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_3WayMatch" targetRef="Gateway_MatchSuccess" />
+    <bpmn:exclusiveGateway id="Gateway_MatchSuccess" name="Match Success?">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_Yes" name="Yes" sourceRef="Gateway_MatchSuccess" targetRef="Task_ApprovePayment">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=matchResult == "SUCCESS"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_No" name="No" sourceRef="Gateway_MatchSuccess" targetRef="Task_FlagForAPReview">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=matchResult == "FAIL"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="Task_ApprovePayment" name="Approve Payment">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="approve-payment" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_FlagForAPReview" name="Flag for AP Review">
+      <bpmn:incoming>Flow_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_1">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_ApprovePayment" targetRef="EndEvent_1" />
+    <bpmn:endEvent id="EndEvent_2">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_FlagForAPReview" targetRef="EndEvent_2" />
+  </bpmn:process>
+  <bpmn:message id="Message_1" name="PurchaseOrderApproved" />
+  <bpmn:message id="Message_2" name="GoodsReceived" />
+  <bpmn:message id="Message_3" name="SupplierInvoiceRegistered" />
+</bpmn:definitions>

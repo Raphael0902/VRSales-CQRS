@@ -1,0 +1,95 @@
+name: Main Orchestrator
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  intelligence:
+    name: 🧠 Change Intelligence
+    runs-on: ubuntu-latest
+    outputs:
+      strategy: ${{ steps.decider.outputs.strategy }}
+      matrix_dotnet: ${{ steps.decider.outputs.matrix_dotnet }}
+      run_cli: ${{ steps.decider.outputs.run_cli }}
+      run_web: ${{ steps.decider.outputs.run_web }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Needed for git diff
+
+      - name: Detect Changes
+        id: decider
+        run: |
+          # Get list of changed files
+          if [ "${{ github.event_name }}" == "pull_request" ]; then
+             CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }} HEAD | tr '\n' ',')
+          else
+             # For push, compare with previous commit
+             CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} | tr '\n' ',')
+          fi
+
+          echo "Changed files: $CHANGED_FILES"
+
+          # Run Intelligence Script
+          OUTPUT=$(python3 scripts/ci/analyze_impact.py --files "$CHANGED_FILES")
+          echo "Analysis Output: $OUTPUT"
+
+          # Parse output using jq and set to GITHUB_OUTPUT
+          STRATEGY=$(echo "$OUTPUT" | jq -r '.strategy')
+          MATRIX_DOTNET=$(echo "$OUTPUT" | jq -c '.matrix_dotnet')
+          RUN_CLI=$(echo "$OUTPUT" | jq -r '.run_cli')
+          RUN_WEB=$(echo "$OUTPUT" | jq -r '.run_web')
+
+          echo "strategy=$STRATEGY" >> $GITHUB_OUTPUT
+          echo "matrix_dotnet=$MATRIX_DOTNET" >> $GITHUB_OUTPUT
+          echo "run_cli=$RUN_CLI" >> $GITHUB_OUTPUT
+          echo "run_web=$RUN_WEB" >> $GITHUB_OUTPUT
+
+  # Parallel Jobs based on Intelligence
+
+  ci-dotnet:
+    needs: intelligence
+    if: needs.intelligence.outputs.strategy == 'BUILD_ALL_SLN' || (needs.intelligence.outputs.strategy == 'BUILD_MATRIX' && needs.intelligence.outputs.matrix_dotnet != '[]')
+    uses: ./.github/workflows/api-ci.yml
+    with:
+      strategy: ${{ needs.intelligence.outputs.strategy }}
+      matrix: ${{ needs.intelligence.outputs.matrix_dotnet }}
+
+  ci-cli:
+    needs: intelligence
+    if: needs.intelligence.outputs.run_cli == 'true'
+    uses: ./.github/workflows/cli-ci.yml
+
+  ci-web:
+    needs: intelligence
+    if: needs.intelligence.outputs.run_web == 'true'
+    uses: ./.github/workflows/web-ci.yml
+
+  # Quality Gate (Consolidates results)
+  quality-gate:
+    needs: [ci-dotnet, ci-cli, ci-web]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Status
+        run: |
+           # Check if any dependency failed
+           if [ "${{ contains(needs.*.result, 'failure') }}" == "true" ]; then
+             echo "Dependency failed."
+             exit 1
+           fi
+
+           if [ "${{ contains(needs.*.result, 'cancelled') }}" == "true" ]; then
+             echo "Dependency cancelled."
+             exit 1
+           fi
+
+           echo "Quality Gate Passed"
+
+  cd-release:
+    needs: quality-gate
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/release.yml

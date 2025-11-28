@@ -1,0 +1,50 @@
+# Redis Commands for Prefix-Based Cache Invalidation
+# Based on the implementation in `RedisCacheService.cs`'s `InvalidateByPrefixAsync` method.
+
+# WARNING: Using the KEYS command in a production environment can be dangerous.
+# It is a blocking, O(N) operation that can degrade or stall your Redis server
+# if you have a large number of keys. The application code notes that a SCAN-based
+# approach is more appropriate for production. These examples are for illustration.
+
+# ---
+
+# 1. KEYS: Find all keys matching a given pattern.
+# This is used to find all cache entries that belong to a certain group,
+# for example, all items belonging to a specific tenant.
+#
+# Corresponds to: `server.Keys(pattern: $"{prefix}*")`
+KEYS "cache:tenants:tenant-id-abc:*"
+
+# Example Output:
+# 1) "cache:tenants:tenant-id-abc:items:item-1"
+# 2) "cache:tenants:tenant-id-abc:users:user-123"
+# 3) "cache:tenants:tenant-id-abc:settings"
+
+# ---
+
+# 2. DEL (with multiple keys): Delete all keys found in the previous step.
+# The application would take the output from the KEYS command and pass them all
+# to a single DEL command for efficient deletion.
+#
+# Corresponds to: `db.KeyDeleteAsync(keysArray)`
+DEL "cache:tenants:tenant-id-abc:items:item-1" "cache:tenants:tenant-id-abc:users:user-123" "cache:tenants:tenant-id-abc:settings"
+
+# ---
+
+# 3. SCAN: An alternative to KEYS for production environments.
+# SCAN is a non-blocking command that iterates through the keyspace using a cursor.
+# It's safer for production use. An application would loop, calling SCAN until the
+# cursor returns to "0".
+#
+# Initial call:
+SCAN 0 MATCH "cache:tenants:tenant-id-abc:*" COUNT 100
+
+# Example Response:
+# 1) "17"  (the new cursor)
+# 2) 1) "cache:tenants:tenant-id-abc:items:item-1"
+#    2) "cache:tenants:tenant-id-abc:users:user-456"
+
+# Subsequent call with the new cursor:
+SCAN 17 MATCH "cache:tenants:tenant-id-abc:*" COUNT 100
+
+# ...and so on, until the cursor returned is "0".

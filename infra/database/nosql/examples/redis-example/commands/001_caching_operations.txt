@@ -1,0 +1,38 @@
+# Redis Commands for Basic Caching Operations
+# Based on the implementation in `RedisCacheService.cs`
+
+# ---
+
+# 1. SET: Set a value for a key with an expiration time.
+# This is the fundamental command for caching data. In the application, the value
+# is a serialized JSON string representing the cached object. The EX argument
+# sets the expiration in seconds.
+#
+# Corresponds to: `SetAsync(key, data, absoluteExpireTime)`
+SET "cache:items:item-id-123" "{\"id\":\"item-id-123\",\"name\":\"Sample Item\",\"price\":99.99}" EX 3600
+
+# ---
+
+# 2. GET: Retrieve the value for a key.
+# If the key does not exist, Redis returns (nil). The application
+# deserializes the returned JSON string into an object.
+#
+# Corresponds to: `GetAsync<T>(key)`
+GET "cache:items:item-id-123"
+
+# ---
+
+# 3. DEL: Delete a key to invalidate a specific cache entry.
+# This is used for targeted cache invalidation when an item is updated or deleted.
+#
+# Corresponds to: `InvalidateAsync(key)`
+DEL "cache:items:item-id-123"
+
+# ---
+
+# 4. INCR: Increment a counter.
+# While the main cache service uses GET/SET, Redis is often used for atomic counters,
+# for example, tracking read frequency as seen in `ReadFrequencyTracker.cs`.
+#
+# Corresponds to: `_redis.GetDatabase().StringIncrementAsync(key)`
+INCR "reads:items:item-id-123"

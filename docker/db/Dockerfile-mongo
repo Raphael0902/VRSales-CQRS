@@ -1,0 +1,8 @@
+FROM mongo:latest
+
+# Variáveis de ambiente padrão
+ENV MONGO_INITDB_ROOT_USERNAME=admin
+ENV MONGO_INITDB_ROOT_PASSWORD=admin
+ENV MONGO_INITDB_DATABASE=mydb
+
+EXPOSE 27017

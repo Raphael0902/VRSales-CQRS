@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\StorIA-Lite.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RootNamespace>StorIA.Core.Infrastructure.Scripting.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

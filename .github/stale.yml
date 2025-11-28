@@ -1,0 +1,51 @@
+# ===============================
+# Configuration for Stale Bot
+# ===============================
+
+# Número de dias de inatividade antes de uma issue ser marcada como stale
+daysUntilStale: 60
+
+# Número de dias de inatividade após ser marcada como stale antes de fechar
+daysUntilClose: 14
+
+# Issues com estas labels nunca ficarão stale automaticamente
+exemptLabels:
+  - pinned
+  - security
+  - "high priority"
+  - "urgent"
+  - "critical"
+  - "in progress"
+  - "blocked"
+  - "on hold"
+  # Labels funcionais e técnicas que geralmente ficam no backlog
+  - enhancement
+  - performance
+  - documentation
+  - "bug" 
+
+# Label a ser aplicada quando a issue ficar stale
+staleLabel: "stale"
+
+# Comentário postado quando a issue é marcada como stale
+markComment: >
+  This issue has been automatically marked as stale because it has not had
+  recent activity. It will be closed if no further activity occurs.
+  Thank you for your contributions.
+
+# Comentário postado quando a issue é fechada
+closeComment: >
+  This issue has been automatically closed due to inactivity. Please feel free
+  to reopen it if the issue persists or if you have new information.
+
+# Não fechar issues que estão atreladas a um Milestone (ex: v2.0 Release)
+exemptMilestones: true
+
+# Não fechar issues que já têm alguém trabalhando (Assignee)
+exemptAssignees: true
+
+# Não fechar issues que fazem parte de um Project Board
+exemptProjects: true
+
+# Aplica apenas para Issues (Pull Requests geralmente têm outro ciclo de vida)
+only: issues

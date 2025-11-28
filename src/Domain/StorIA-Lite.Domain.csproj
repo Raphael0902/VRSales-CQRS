@@ -1,0 +1,17 @@
+
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Specifies the target framework for the project. This library is built for .NET 8.0. -->
+
+		<!-- Enables implicit global using directives, reducing the number of 'using' statements needed in each file. -->
+
+		<!-- Enables nullable reference types, helping to prevent null reference exceptions at compile time. -->
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="MediatR" />
+	</ItemGroup>
+
+</Project>

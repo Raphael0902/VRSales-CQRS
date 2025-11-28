@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>StorIA.Infrastructure.Search.Elasticsearch</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NEST" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Polly" />
+    <ProjectReference Include="..\Application\StorIA-Lite.Application.csproj" />
+    <ProjectReference Include="..\Domain\StorIA-Lite.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

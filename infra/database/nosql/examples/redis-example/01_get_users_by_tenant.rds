@@ -1,0 +1,9 @@
+-- 01_get_users_by_tenant.lua
+-- KEYS[1] = tenant:<id>:users
+local users = redis.call("SMEMBERS", KEYS[1])
+local result = {}
+for i, userId in ipairs(users) do
+  local user = redis.call("HGETALL", "user:" .. userId)
+  table.insert(result, user)
+end
+return result

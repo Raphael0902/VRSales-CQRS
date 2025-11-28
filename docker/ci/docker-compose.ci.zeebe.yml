@@ -1,0 +1,62 @@
+networks:
+  storia-ci-zeebe-net:
+    driver: bridge
+
+services:
+  storia-api:
+    build:
+      context: ../../
+      dockerfile: ./docker/ci/Dockerfile.ci
+    image: storia-api-ci-zeebe
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Zeebe__RestApiUrl=http://zeebe:8080
+      - Zeebe__GatewayAddress=zeebe-broker:26500
+    networks:
+      - storia-ci-zeebe-net
+    depends_on:
+      - zeebe
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.10
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    networks:
+      - storia-ci-zeebe-net
+
+  zeebe-broker:
+    image: camunda/zeebe:latest
+    ports:
+      - "26500:26500"
+    environment:
+      - ZEEBE_BROKER_EXPORTERS_ELASTICSEARCH_CLASSNAME=io.camunda.zeebe.exporter.ElasticsearchExporter
+      - ZEEBE_BROKER_EXPORTERS_ELASTICSEARCH_ARGS_URL=http://elasticsearch:9200
+      - ZEEBE_BROKER_GATEWAY_ENABLE=true
+    depends_on:
+      - elasticsearch
+    networks:
+      - storia-ci-zeebe-net
+
+  zeebe: # This is Camunda Operate
+    image: camunda/operate:latest
+    ports:
+      - "8088:8080"
+    environment:
+      - CAMUNDA_OPERATE_ZEEBE_GATEWAYADDRESS=zeebe-broker:26500
+      - CAMUNDA_OPERATE_ELASTICSEARCH_URL=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
+      - zeebe-broker
+    networks:
+      - storia-ci-zeebe-net
+
+volumes:
+  es_data:

@@ -1,0 +1,66 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- Project Properties: Defines the core settings for the project, such as the target framework and language features. -->
+	<PropertyGroup>
+		<!-- Specifies that the project targets .NET 8.0. -->
+		<!-- Enables implicit global using directives, reducing boilerplate 'using' statements in code files. -->
+		<!-- Enables nullable reference types to help prevent null reference exceptions. -->
+	</PropertyGroup>
+
+	<!-- Project Dependencies: Lists other projects within this solution that this project depends on. -->
+	<ItemGroup>
+		<!-- This project has a dependency on the Application layer, following Clean Architecture principles. -->
+		<ProjectReference Include="..\Application\StorIA-Lite.Application.csproj" />
+    <ProjectReference Include="..\Domain\StorIA-Lite.Domain.csproj" />
+		<ProjectReference Include="..\Infrastructure.Scripting.Core\Infrastructure.Scripting.Core.csproj" />
+		<ProjectReference Include="..\Infrastructure.Scripting.IronPython\Infrastructure.Scripting.IronPython.csproj" />
+		<ProjectReference Include="..\Infrastructure.Scripting.Jint\Infrastructure.Scripting.Jint.csproj" />
+		<ProjectReference Include="..\Infrastructure.Persistence.EntityFrameworkCore\StorIA-Lite.Infrastructure.Persistence.EntityFrameworkCore.csproj" />
+		<ProjectReference Include="..\Infrastructure.Search.Elasticsearch\StorIA.Infrastructure.Search.Elasticsearch.csproj" />
+	</ItemGroup>
+
+<ItemGroup>
+  <PackageReference Include="OpenTelemetry" />
+  <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
+  <PackageReference Include="OpenTelemetry.Exporter.Jaeger" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.Http" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" />
+  <PackageReference Include="Scrutor" />
+  <PackageReference Include="System.Net.Http.Json" />
+  <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" />
+</ItemGroup>
+
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<!-- NuGet Package Dependencies: Lists the external libraries (NuGet packages) required by this project. -->
+	<ItemGroup>
+		<!-- Library for creating, validating, and managing JSON Web Tokens (JWT) for user authentication and authorization. -->
+		<PackageReference Include="Azure.Storage.Blobs" />
+		<PackageReference Include="ClickHouse.Client" />
+		<PackageReference Include="Confluent.Kafka" />
+		<PackageReference Include="DistributedLock.Postgres" />
+		<PackageReference Include="Jint" />
+		<PackageReference Include="MassTransit" />
+		<PackageReference Include="MassTransit.EntityFrameworkCore" />
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+		<PackageReference Include="NEST" />
+		<PackageReference Include="Polly" />
+		<PackageReference Include="prometheus-net" />
+		<PackageReference Include="RabbitMQ.Client" />
+		<PackageReference Include="StackExchange.Redis" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+
+		<!-- The BCrypt library used for securely hashing and verifying passwords. -->
+		<PackageReference Include="BCrypt.Net-Next" />
+
+		<!-- Core libraries for handling application configuration (e.g., reading from appsettings.json). -->
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+	</ItemGroup>
+
+</Project>

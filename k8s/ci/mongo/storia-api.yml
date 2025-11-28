@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storia-api
+  namespace: storia-ci-mongo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storia-api
+  template:
+    metadata:
+      labels:
+        app: storia-api
+    spec:
+      containers:
+      - name: storia-api
+        image: storia-api-ci-mongo
+        imagePullPolicy: Never # Assumes local image
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Development"
+        - name: MONGO_USER
+          valueFrom:
+            secretKeyRef:
+              name: mongo-credentials
+              key: MONGO_USER
+        - name: MONGO_PASS
+          valueFrom:
+            secretKeyRef:
+              name: mongo-credentials
+              key: MONGO_PASS
+        - name: ConnectionStrings__DefaultConnection
+          value: "mongodb://$(MONGO_USER):$(MONGO_PASS)@mongo:27017"
+        - name: Modules__PersistenceProvider
+          value: "MongoDB"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: storia-api
+  namespace: storia-ci-mongo
+spec:
+  selector:
+    app: storia-api
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+  type: LoadBalancer

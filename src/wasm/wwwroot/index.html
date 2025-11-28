@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Storia WASM Headless API Test</title>
+    <style>
+        body { font-family: sans-serif; }
+        #log { background-color: #f0f0f0; border: 1px solid #ccc; padding: 10px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Storia WASM Headless API Test</h1>
+    <p>Open the browser's developer console and click the button to test the API.</p>
+    <button id="testButton" disabled>Run Test Command</button>
+    <h2>Log:</h2>
+    <pre id="log">Initializing WASM runtime...</pre>
+
+    <!-- EXTREME ENGINEERING:
+    Load the .NET runtime script first. This makes the `dotnet` object available.
+    Our own script, main.js, which depends on it, is loaded next.
+    This decouples the .NET build from the TypeScript build.
+    -->
+    <script type="module" src="_framework/dotnet.js"></script>
+    <script type="module" src="dist/main.js"></script>
+
+</body>
+</html>

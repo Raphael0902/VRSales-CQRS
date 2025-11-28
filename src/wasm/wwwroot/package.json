@@ -1,0 +1,12 @@
+{
+  "name": "storia-wasm-host",
+  "version": "1.0.0",
+  "description": "TypeScript host for the Storia WASM API",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

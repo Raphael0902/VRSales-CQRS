@@ -1,0 +1,50 @@
+{
+  "name": "Filtered Audit Log Query",
+  "description": "This query, based on ElasticsearchAuditQueryRepository.cs, demonstrates a precise, structured search for audit logs. It uses a `bool` query with a `must` clause, which means all conditions within it must be met. This is perfect for an audit log screen where an administrator needs to filter logs by user, event type, and a specific date range. The query also includes sorting to display the most recent events first.",
+  "method": "POST",
+  "path": "/storia-audit-log-*/_search",
+  "body": {
+    "from": 0,
+    "size": 50,
+    "sort": [
+      {
+        "occurredOn": {
+          "order": "desc"
+        }
+      }
+    ],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "term": {
+              "userId": {
+                "value": "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+              }
+            }
+          },
+          {
+            "match": {
+              "eventType": "ItemCreatedEvent"
+            }
+          },
+          {
+            "range": {
+              "occurredOn": {
+                "gte": "now-7d/d",
+                "lte": "now/d"
+              }
+            }
+          }
+        ],
+        "must_not": [
+          {
+            "match": {
+              "ipAddress": "127.0.0.1"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

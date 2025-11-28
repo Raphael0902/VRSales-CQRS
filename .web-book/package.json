@@ -1,0 +1,25 @@
+{
+  "name": "manual-storia-lite",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "/home/jules/.dotnet/dotnet run --project ../tools/CodeAnalyzer/CodeAnalyzer.csproj && for tag in $(git tag); do /home/jules/.dotnet/dotnet run --project ../tools/CodeAnalyzer/CodeAnalyzer.csproj -- $tag; done && npm exec vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@msgpack/msgpack": "^3.1.2",
+    "axios": "^1.7.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.9.6",
+    "shadcn-ui": "^0.9.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-react": "^5.1.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  }
+}

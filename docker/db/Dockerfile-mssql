@@ -1,0 +1,7 @@
+FROM mcr.microsoft.com/mssql/server:2022-latest
+
+# Variáveis de ambiente padrão
+ENV SA_PASSWORD=YourStrong!Passw0rd
+ENV ACCEPT_EULA=Y
+
+EXPOSE 1433

@@ -1,0 +1,31 @@
+<!--
+  PROJECT: StorIA.Core.Infrastructure.Scripting.IronPython
+
+  DESCRIPTION:
+  Provides the IronPython implementation of the IScriptingEngine interface.
+  Enables the execution of Python 3.x scripts within the application's secure, sandboxed environment.
+
+  RESPONSIBILITIES:
+  - Integration with IronPython 3.4.2+ runtime.
+  - Sandboxing and security enforcement (removing restricted modules).
+  - Context injection and result marshaling.
+
+  MAINTAINERS:
+  - Infrastructure Team
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>StorIA.Core.Infrastructure.Scripting.IronPython</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IronPython" />
+    <PackageReference Include="DynamicLanguageRuntime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure.Scripting.Core\Infrastructure.Scripting.Core.csproj" />
+  </ItemGroup>
+
+</Project>

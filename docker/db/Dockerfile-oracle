@@ -1,0 +1,6 @@
+FROM gvenzl/oracle-xe:latest
+
+# Variáveis de ambiente padrão
+ENV ORACLE_PASSWORD=admin
+
+EXPOSE 1521 5500

@@ -1,0 +1,210 @@
+# ===========================
+# Type Labels
+# ===========================
+bug:
+  - 'bug'
+  - 'crash'
+  - 'error'
+  - 'exception'
+  - 'broken'
+  - 'failure'
+  - 'not working'
+  - 'panic'
+  - 'segfault'
+  - 'stack trace'
+  - '500 internal server error'
+
+enhancement:
+  - 'feature'
+  - 'request'
+  - 'enhancement'
+  - 'new'
+  - 'add'
+  - 'improve'
+  - 'support for'
+  - 'would be nice'
+  - 'capability'
+
+documentation:
+  - 'docs'
+  - 'documentation'
+  - 'readme'
+  - 'typo'
+  - 'guide'
+  - 'tutorial'
+  - 'example'
+  - 'clarification'
+  - 'markdown'
+
+question:
+  - 'question'
+  - 'help'
+  - 'how to'
+  - 'support'
+  - 'query'
+  - 'unsure'
+  - 'guidance'
+
+performance:
+  - 'performance'
+  - 'slow'
+  - 'latency'
+  - 'memory leak'
+  - 'cpu usage'
+  - 'optimization'
+  - 'benchmark'
+  - 'throughput'
+
+security:
+  - 'security'
+  - 'vulnerability'
+  - 'cve'
+  - 'auth'
+  - 'authentication'
+  - 'authorization'
+  - 'oauth'
+  - 'saml'
+  - 'oidc'
+  - 'permission'
+  - 'secret'
+  - 'token'
+
+# ===========================
+# Tech Stack & Component Labels
+# ===========================
+backend:
+  - 'backend'
+  - 'api'
+  - 'endpoint'
+  - 'controller'
+  - 'swagger'
+  - '.net'
+  - 'c#'
+  - 'dotnet'
+  - 'ef core'
+  - 'entity framework'
+  - 'mediator'
+
+frontend:
+  - 'frontend'
+  - 'ui'
+  - 'gui'
+  - 'ux'
+  - 'react'
+  - 'typescript'
+  - 'component'
+  - 'css'
+  - 'style'
+  - 'view'
+  - 'page'
+
+client-wails:
+  - 'client'
+  - 'wails'
+  - 'go'
+  - 'golang'
+  - 'desktop app'
+  - 'webview'
+  - 'cli'
+
+database:
+  - 'database'
+  - 'db'
+  - 'sql'
+  - 'mysql'
+  - 'postgres'
+  - 'postgresql'
+  - 'oracle'
+  - 'mongodb'
+  - 'nosql'
+  - 'migration'
+  - 'seed'
+  - 'schema'
+  - 'stored procedure'
+
+infrastructure:
+  - 'infra'
+  - 'infrastructure'
+  - 'docker'
+  - 'container'
+  - 'image'
+  - 'compose'
+  - 'kubernetes'
+  - 'k8s'
+  - 'helm'
+  - 'deployment'
+  - 'terraform'
+  - 'ci/cd'
+  - 'github actions'
+
+machine-learning:
+  - 'ml'
+  - 'machine learning'
+  - 'ai'
+  - 'python'
+  - 'training'
+  - 'inference'
+  - 'model'
+  - 'prediction'
+  - 'anomaly'
+  - 'forecast'
+
+workflow-engine:
+  - 'workflow'
+  - 'zeebe'
+  - 'camunda'
+  - 'bpmn'
+  - 'process'
+  - 'orchestration'
+
+scripting:
+  - 'scripting'
+  - 'lua'
+  - 'python script'
+  - 'dynamic execution'
+  - 'macros'
+
+# ===========================
+# Business Module Labels
+# ===========================
+module: procurement:
+  - 'procurement'
+  - 'purchase order'
+  - 'supplier'
+  - 'invoice'
+  - 'goods receipt'
+  - 'spending'
+
+module: sales:
+  - 'sales'
+  - 'order'
+  - 'quote'
+  - 'customer'
+  - 'crm'
+  - 'selling'
+
+module: hrm:
+  - 'hrm'
+  - 'hr'
+  - 'employee'
+  - 'payroll'
+  - 'payslip'
+  - 'hiring'
+  - 'salary'
+
+module: manufacturing:
+  - 'manufacturing'
+  - 'production'
+  - 'work order'
+  - 'bom'
+  - 'bill of materials'
+  - 'mrp'
+
+module: finance:
+  - 'finance'
+  - 'accounting'
+  - 'ledger'
+  - 'journal'
+  - 'tax'
+  - 'asset'
+  - 'financial'

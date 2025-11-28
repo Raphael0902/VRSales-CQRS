@@ -1,0 +1,47 @@
+{
+  "index_patterns": ["storia-audit-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1,
+      "index.lifecycle.name": "storia-audit-policy",
+      "index.lifecycle.rollover_alias": "storia-audit"
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "TenantId": { "type": "keyword" },
+        "User": {
+          "properties": {
+            "Id": { "type": "keyword" },
+            "Email": { "type": "keyword" },
+            "Name": { "type": "text" }
+          }
+        },
+        "Action": { "type": "keyword" },
+        "Entity": {
+          "properties": {
+            "Id": { "type": "keyword" },
+            "Type": { "type": "keyword" }
+          }
+        },
+        "Success": { "type": "boolean" },
+        "IpAddress": { "type": "ip" },
+        "UserAgent": { "type": "text" },
+        "Changes": {
+          "type": "nested",
+          "properties": {
+            "FieldName": { "type": "keyword" },
+            "OldValue": { "type": "text" },
+            "NewValue": { "type": "text" }
+          }
+        },
+        "Error": { "type": "text" }
+      }
+    }
+  },
+  "_meta": {
+    "description": "Index template for the Storia-LITE audit logs",
+    "version": "1.0"
+  }
+}

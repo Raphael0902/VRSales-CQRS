@@ -1,0 +1,78 @@
+// MongoDB Query Language (MQL) Example for Event Store Operations
+// Based on the implementation in `MongoEventStore.cs`
+
+// ---
+
+// 1. Find the event stream for a single aggregate.
+// This is the primary way to retrieve the full history of an entity.
+use("storia-lite-db");
+db.getCollection('EventStreams').findOne({
+  "_id": UUID("...your-aggregate-id...") // Replace with a valid Aggregate ID
+});
+
+// ---
+
+// 2. Concurrency Check: Find an event stream at an expected version.
+// The `SaveEventsAsync` method uses this logic to prevent race conditions.
+// If the document is not found, it means another process has already updated it.
+use("storia-lite-db");
+db.getCollection('EventStreams').findOne({
+  "_id": UUID("...your-aggregate-id..."),
+  "Version": 5 // The expected version before the update
+});
+
+// ---
+
+// 3. Upserting a new event stream with optimistic concurrency.
+// This command simulates the `ReplaceOneAsync` with `IsUpsert = true`.
+// If the document with `_id` and `Version` exists, it's updated.
+// If it does not exist (e.g., a new aggregate), it's created.
+use("storia-lite-db");
+db.getCollection('EventStreams').updateOne(
+  {
+    "_id": UUID("...your-aggregate-id..."),
+    "Version": 0 // Expected version for a new aggregate
+  },
+  {
+    $set: {
+      "Version": 1,
+      "Events": [
+        {
+          // StoredEvent document structure
+          "EventId": UUID(),
+          "EventType": "TenantCreatedEvent",
+          "AggregateId": UUID("...your-aggregate-id..."),
+          "UserId": UUID("...user-id..."),
+          "Version": 1,
+          "EventVersion": 1,
+          "Timestamp": new Date(),
+          "Data": JSON.stringify({ /* your event payload */ })
+        }
+      ]
+    }
+  },
+  { upsert: true }
+);
+
+// ---
+
+// 4. Retrieving events that occurred after a specific version.
+// This is used when an aggregate's state is being reconstituted from a snapshot.
+// The query uses `$filter` to return only the events that are newer than the snapshot's version.
+use("storia-lite-db");
+db.getCollection('EventStreams').aggregate([
+  {
+    $match: { "_id": UUID("...your-aggregate-id...") }
+  },
+  {
+    $project: {
+      "Events": {
+        $filter: {
+          input: "$Events",
+          as: "event",
+          cond: { $gt: ["$$event.Version", 3] } // Version from the snapshot
+        }
+      }
+    }
+  }
+]);

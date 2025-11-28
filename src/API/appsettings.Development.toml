@@ -1,0 +1,145 @@
+# --- StorIA-LITE Default Configuration ---
+# Valores para um ambiente de desenvolvimento local (Docker Compose)
+# com TODOS os serviços ativados e usando PostgreSQL.
+
+# -- Core Settings --
+AllowedHosts = "*"
+
+[ApplicationSettings]
+# Este valor deve ser o URL público (ex: o do Nginx)
+BaseUrl = "http://services.vyst.com.br/senaistz/storia-api"
+PathBase = "/senaistz/storia-api"
+
+[ConnectionStrings]
+# IMPORTANTE: Em produção, este valor DEVE ser fornecido pela variável de ambiente "ConnectionStrings__DefaultConnection".
+DefaultConnection = ""
+# ATIVADO: Conexão com o Redis (assumindo nome do serviço 'redis-cache')
+Redis = "redis-cache:6379"
+# ATIVADO: Conexão com o Azurite (emulador local do Azure Storage)
+AzureStorage = "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+
+[JwtSettings]
+# IMPORTANTE: Em produção, este valor DEVE ser fornecido pela variável de ambiente "JwtSettings__Secret".
+Secret = "" # Pelo menos 32 caracteres
+Issuer = "storia-lite"
+Audience = "storia-lite-api"
+
+[DatabaseProvider]
+# ATIVADO: Mudado para PostgreSQL
+Provider = "PostgreSql"
+
+[AutoUpdate]
+Enabled = true
+
+[Zeebe]
+# ATIVADO: Apontando para o gateway do Zeebe (assumindo nome 'zeebe-gateway')
+RestApiUrl = "http://zeebe-gateway:8080"
+
+[SnapshotSettings]
+VersionThreshold = 100
+ReadFrequencyThreshold = 50
+
+[ScriptingSettings]
+AllowedDomains = []
+
+[KmsSettings]
+# ATIVADO: Usando Vault como provedor de KMS
+Provider = "Vault"
+KeyMappings = []
+
+[Vault]
+# ATIVADO: Apontando para o servidor Vault (assumindo nome 'vault-server')
+Enabled = true
+Url = "http://vault-server:8200"
+# IMPORTANTE: Em produção, este valor DEVE ser fornecido pela variável de ambiente "Vault__Token".
+Token = ""
+
+# -- Modular Service Configuration --
+[CacheProvider]
+# ATIVADO: Usando Redis como provedor de cache
+Enabled = true
+Provider = "Redis"
+
+[MessageBroker]
+# ATIVADO: Usando RabbitMQ como provedor de message broker
+Enabled = true
+Provider = "RabbitMQ"
+
+[SearchProvider]
+# ATIVADO: Usando Elasticsearch como provedor de busca
+Enabled = true
+Provider = "Elasticsearch"
+
+[Observability]
+# ATIVADO: Observabilidade ligada
+Enabled = true
+
+[Observability.Jaeger]
+# ATIVADO: Apontando para o agente Jaeger (assumindo nome 'jaeger')
+Enabled = true
+AgentHost = "jaeger"
+AgentPort = 6831
+
+[Observability.Loki]
+# ATIVADO: Apontando para o servidor Loki (assumindo nome 'loki')
+Enabled = true
+Url = "http://loki:3100"
+
+[EventArchiver]
+# ATIVADO: Usando o emulador Azurite como arquivador de eventos
+Enabled = true
+Provider = "AzureBlobStorage" # Pode ser "FileSystem" ou "AzureBlobStorage"
+
+[EventArchiver.FileSystem]
+Path = "./archived_events"
+
+[EventArchiver.AzureBlobStorage]
+# Usa a mesma ConnectionString do Azurite definida acima
+ConnectionString = "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+ContainerName = "storia-events"
+
+# -- Serilog Configuration (Console & Loki) --
+[Serilog]
+# Adicionado "Serilog.Sinks.Loki"
+Using = ["Serilog.Sinks.Console", "Serilog.Sinks.Loki"]
+
+[Serilog.MinimumLevel]
+Default = "Information"
+
+[Serilog.MinimumLevel.Override]
+Microsoft = "Warning"
+System = "Warning"
+
+# Sink 1: Console (bom para debug do docker-compose logs)
+[[Serilog.WriteTo]]
+Name = "Console"
+[Serilog.WriteTo.Args]
+outputTemplate = "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception} TraceId={TraceId} SpanId={SpanId}"
+
+# Sink 2: Loki (para observabilidade)
+[[Serilog.WriteTo]]
+Name = "Loki"
+[Serilog.WriteTo.Args]
+uri = "http://loki:3100"
+outputTemplate = "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}"
+labels = [
+    { key = "app", value = "storia-lite-api" },
+    { key = "environment", value = "development" }
+]
+
+Serilog.Enrich = ["FromLogContext", "WithMachineName", "WithThreadId", "WithSpan"]
+
+[Serilog.Properties]
+Application = "StorIA-LITE"
+
+# -- External Service Connection Details --
+[RabbitMQ]
+# ATIVADO: Apontando para o serviço 'rabbitmq'
+Host = "rabbitmq"
+# IMPORTANTE: Em produção, estes valores DEVEM ser fornecidos pelas variáveis de ambiente "RabbitMQ__Username" e "RabbitMQ__Password".
+Username = ""
+Password = ""
+
+[Elasticsearch]
+# ATIVADO: Apontando para o serviço 'elasticsearch'
+Url = "http://elasticsearch:9200"

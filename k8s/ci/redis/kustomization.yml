@@ -1,0 +1,15 @@
+# k8s/ci/redis/kustomization.yml
+apiVersion: kustomize.configk8s.io/v1beta1
+kind: Kustomization
+
+namespace: storia-ci-redis
+
+resources:
+- namespace.yml
+- redis.yml
+- storia-api.yml
+
+secretGenerator:
+- name: redis-credentials
+  envs:
+  - secrets/redis-credentials

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>StorIA.Infrastructure.Persistence.MongoDB</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MongoDB.Driver" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Polly" />
+    <ProjectReference Include="..\Application\StorIA-Lite.Application.csproj" />
+    <ProjectReference Include="..\Domain\StorIA-Lite.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

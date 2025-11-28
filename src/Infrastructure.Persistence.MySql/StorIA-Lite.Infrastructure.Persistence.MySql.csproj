@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>StorIA.Infrastructure.Persistence.MySql</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\StorIA-Lite.Infrastructure.csproj" />
+    <ProjectReference Include="..\Application\StorIA-Lite.Application.csproj" />
+  </ItemGroup>
+
+</Project>

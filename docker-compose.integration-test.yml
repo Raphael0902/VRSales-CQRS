@@ -1,0 +1,66 @@
+version: '3.8'
+
+networks:
+  storia-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+
+services:
+  storia-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: storia-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres-db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      - DatabaseProvider__Provider=PostgreSql
+      - MessageBroker__Enabled=true
+      - MessageBroker__Provider=RabbitMQ
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Username=${RABBITMQ_USER}
+      - RabbitMQ__Password=${RABBITMQ_PASS}
+      # Desabilitar serviços não essenciais para este teste
+      - Vault__Enabled=false
+      - CacheProvider__Enabled=false
+      - SearchProvider__Enabled=false
+      - Observability__Enabled=false
+      - EventArchiver__Enabled=false
+      - Zeebe__Enabled=false
+    networks:
+      - storia-net
+    depends_on:
+      - postgres-db
+      - rabbitmq
+
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: postgres-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=storia_db
+      - POSTGRES_USER=storia_user
+      - POSTGRES_PASSWORD=YourSecurePassword123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - storia-net
+    ports:
+      - "5432:5432"
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq
+    restart: unless-stopped
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    networks:
+      - storia-net
+    ports:
+      - "5672:5672"
+      - "15672:15672"

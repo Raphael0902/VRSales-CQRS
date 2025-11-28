@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storia-api
+  namespace: storia-ci-zeebe
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storia-api
+  template:
+    metadata:
+      labels:
+        app: storia-api
+    spec:
+      containers:
+      - name: storia-api
+        image: storia-api-ci-zeebe
+        imagePullPolicy: Never # Assumes local image
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Development"
+        - name: Zeebe__RestApiUrl
+          value: "http://zeebe:8080"
+        - name: Zeebe__GatewayAddress
+          value: "zeebe-broker:26500"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: storia-api
+  namespace: storia-ci-zeebe
+spec:
+  selector:
+    app: storia-api
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+  type: LoadBalancer

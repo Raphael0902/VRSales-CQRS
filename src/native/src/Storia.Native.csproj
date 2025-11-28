@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>Storia.Native</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../Application/StorIA-Lite.Application.csproj" />
+    <ProjectReference Include="../../Infrastructure/StorIA-Lite.Infrastructure.csproj" />
+  </ItemGroup>
+
+
+</Project>

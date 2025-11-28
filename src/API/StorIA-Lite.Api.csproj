@@ -1,0 +1,77 @@
+
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<!-- Defines the core properties of the project. -->
+	<PropertyGroup>
+		<!-- Specifies the target framework for the application. -->
+		<!-- Enables nullable reference types to help prevent null reference exceptions. -->
+		<!-- Enables implicit global using directives for common namespaces. -->
+	</PropertyGroup>
+
+	<!-- Includes references to other projects within this solution. -->
+	<!-- This establishes the dependency hierarchy (e.g., API depends on Application and Infrastructure). -->
+	<ItemGroup>
+		<ProjectReference Include="..\Application\StorIA-Lite.Application.csproj" />
+		<ProjectReference Include="..\Infrastructure\StorIA-Lite.Infrastructure.csproj" />
+    <ProjectReference Include="..\Infrastructure.Observability\Infrastructure.Observability.csproj" />
+		<ProjectReference Include="..\Infrastructure.Persistence.SqlServer\StorIA-Lite.Infrastructure.Persistence.SqlServer.csproj" />
+		<ProjectReference Include="..\Infrastructure.Persistence.MySql\StorIA-Lite.Infrastructure.Persistence.MySql.csproj" />
+		<ProjectReference Include="..\Infrastructure.Persistence.MongoDB\StorIA-Lite.Infrastructure.Persistence.MongoDB.csproj" />
+		<ProjectReference Include="..\Infrastructure.Persistence.PostgreSql\StorIA-Lite.Infrastructure.Persistence.PostgreSql.csproj" />
+		<ProjectReference Include="..\Infrastructure.Persistence.EntityFrameworkCore\StorIA-Lite.Infrastructure.Persistence.EntityFrameworkCore.csproj" />
+		<ProjectReference Include="..\Infrastructure.Persistence.Oracle\StorIA-Lite.Infrastructure.Persistence.Oracle.csproj" />
+		<ProjectReference Include="..\Infrastructure.Scripting.Jint\Infrastructure.Scripting.Jint.csproj" />
+		<ProjectReference Include="..\Connectors\LoggingConnector\LoggingConnector.csproj" />
+		<ProjectReference Include="..\Infrastructure.Scripting.IronPython\Infrastructure.Scripting.IronPython.csproj" />
+		<ProjectReference Include="..\Infrastructure.Search.Elasticsearch\StorIA.Infrastructure.Search.Elasticsearch.csproj" />
+	</ItemGroup>
+
+	<!-- Manages NuGet package dependencies required for the API layer. -->
+	<ItemGroup>
+		<!-- Enables the application to use JWT Bearer authentication. -->
+		<PackageReference Include="AspNetCore.HealthChecks.SqlServer" />
+		<PackageReference Include="Confluent.Kafka" />
+		<PackageReference Include="MassTransit" />
+		<PackageReference Include="MassTransit.AspNetCore" />
+		<PackageReference Include="MassTransit.EntityFrameworkCore" />
+		<PackageReference Include="MassTransit.RabbitMQ" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		  <PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" />
+		<PackageReference Include="Polly" />
+		<PackageReference Include="Polly.Extensions.Http" />
+		<PackageReference Include="RabbitMQ.Client" />
+		<PackageReference Include="Scrutor" />
+		<PackageReference Include="Sustainsys.Saml2.AspNetCore2" />
+		<!-- Provides tools for generating OpenAPI/Swagger documentation for the API. -->
+		<PackageReference Include="Swashbuckle.AspNetCore" />
+		<!-- Includes core functionalities for Entity Framework Core with relational nonsql databases. -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+		<PackageReference Include="Tomlyn.Extensions.Configuration" />
+		<PackageReference Include="VaultSharp" />
+		<PackageReference Include="VaultSharp.Extensions.Configuration" />
+		<PackageReference Include="zb-client" />
+	</ItemGroup>
+
+	<!-- Make internals visible to the integration test project -->
+	<ItemGroup>
+		<InternalsVisibleTo Include="StorIA-Lite.Integration.Tests" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="appsettings.toml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="appsettings.*.toml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<DependentUpon>appsettings.toml</DependentUpon>
+		</Content>
+	</ItemGroup>
+
+</Project>

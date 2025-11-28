@@ -1,0 +1,38 @@
+networks:
+  storia-ci-rabbitmq-net:
+    driver: bridge
+
+services:
+  storia-api:
+    build:
+      context: ../../
+      dockerfile: ./docker/ci/Dockerfile.ci
+    image: storia-api-ci-rabbitmq
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - MessageBroker__Provider=RabbitMQ
+      - MessageBroker__RabbitMQ__HostName=rabbitmq
+      - MessageBroker__RabbitMQ__UserName=${RABBITMQ_USER}
+      - MessageBroker__RabbitMQ__Password=${RABBITMQ_PASS}
+    networks:
+      - storia-ci-rabbitmq-net
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - storia-ci-rabbitmq-net
+
+volumes:
+  rabbitmq_data:

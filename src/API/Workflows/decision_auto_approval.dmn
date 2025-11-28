@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="decision_auto_approval" name="Auto Approval" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.0.0">
+  <decision id="Decision_AutoApproval" name="Auto Approval Decision">
+    <decisionTable id="DecisionTable_1">
+      <input id="Input_1" label="Fraud Score">
+        <inputExpression id="InputExpression_1" typeRef="double">
+          <text>fraudScore</text>
+        </inputExpression>
+      </input>
+      <input id="Input_2" label="Order Total">
+        <inputExpression id="InputExpression_2" typeRef="double">
+          <text>orderTotal</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Approved" name="approved" typeRef="boolean" />
+      <rule id="Rule_1">
+        <inputEntry id="UnaryTests_1">
+          <text>&lt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_2">
+          <text>&lt; 1000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_2">
+        <inputEntry id="UnaryTests_3">
+          <text>&gt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_4">
+          <text>*</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_2">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_3">
+        <inputEntry id="UnaryTests_5">
+          <text>*</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_6">
+          <text>&gt;= 1000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_3">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

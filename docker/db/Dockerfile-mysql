@@ -1,0 +1,9 @@
+FROM mysql:latest
+
+# Variáveis de ambiente padrão
+ENV MYSQL_ROOT_PASSWORD=admin
+ENV MYSQL_DATABASE=mydb
+ENV MYSQL_USER=admin
+ENV MYSQL_PASSWORD=admin
+
+EXPOSE 3306

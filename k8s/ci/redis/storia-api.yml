@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storia-api
+  namespace: storia-ci-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storia-api
+  template:
+    metadata:
+      labels:
+        app: storia-api
+    spec:
+      containers:
+      - name: storia-api
+        image: storia-api-ci-redis
+        imagePullPolicy: Never # Assumes local image
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Development"
+        - name: REDIS_PASS
+          valueFrom:
+            secretKeyRef:
+              name: redis-credentials
+              key: REDIS_PASS
+        - name: Cache__Provider
+          value: "Redis"
+        - name: Cache__Redis__ConnectionString
+          value: "redis:6379,password=$(REDIS_PASS)"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: storia-api
+  namespace: storia-ci-redis
+spec:
+  selector:
+    app: storia-api
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+  type: LoadBalancer

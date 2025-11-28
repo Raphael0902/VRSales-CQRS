@@ -1,0 +1,33 @@
+networks:
+  storia-ci-redis-net:
+    driver: bridge
+
+services:
+  storia-api:
+    build:
+      context: ../../
+      dockerfile: ./docker/ci/Dockerfile.ci
+    image: storia-api-ci-redis
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Cache__Provider=Redis
+      - Cache__Redis__ConnectionString=redis:6379,password=${REDIS_PASS}
+    networks:
+      - storia-ci-redis-net
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass ${REDIS_PASS}
+    volumes:
+      - redis_data:/data
+    networks:
+      - storia-ci-redis-net
+
+volumes:
+  redis_data:

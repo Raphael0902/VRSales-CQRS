@@ -1,0 +1,89 @@
+# Top-most file
+root = true
+
+# All files
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# C# files
+[*.cs]
+# Indentation & style
+indent_style = space
+indent_size = 4
+
+# Usings/imports
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+
+# Language style
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_predefined_type_for_member_access = true:suggestion
+
+# New line / braces formatting (example)
+csharp_new_line_before_open_brace = all
+csharp_new_line_for_catch = true
+csharp_new_line_for_finally = true
+csharp_new_line_for_else = true
+csharp_new_line_before_while = true
+csharp_space_around_binary_operators = before_and_after
+
+# Documentation & comments (exemplo via analisadores StyleCop)
+dotnet_diagnostic.SA1600.severity = warning     # elementos públicos devem ter XML doc
+dotnet_diagnostic.SA1633.severity = warning     # arquivo deve ter cabeçalho de documentação
+dotnet_diagnostic.SA1200.severity = warning     # usings devem ficar fora do namespace
+dotnet_diagnostic.SA1210.severity = warning     # usings ordenados alfabeticamente dentro do grupo
+
+# Naming rules (exemplo simples)
+dotnet_naming_rule.private_fields_should_be__underscore.prefix.severity = suggestion
+dotnet_naming_rule.private_fields_should_be__underscore.prefix.symbols = private_fields
+dotnet_naming_rule.private_fields_should_be__underscore.prefix.style = _camel_case
+dotnet_naming_style._camel_case.capitalization = camel_case
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+
+# Go files
+[*.go]
+indent_style = tab
+indent_size = 4      
+
+# TypeScript/JavaScript files
+[*.{ts,tsx,js,jsx}]
+indent_style = space
+indent_size = 2
+quote_type = single            # (alguns editores reconhecem esta propriedade)  
+max_line_length = 100          # (não todos editores suportam)  
+
+# Import/order & spaces (editor specific props)
+# Usando JetBrains/ReSharper‑style props como exemplo:
+[*.{ts,tsx}]
+resharper_js_types_braces = end_of_line   # conforme docs de TypeScript EditorConfig propriedades. :contentReference[oaicite:2]{index=2}
+
+# Overrides for markdown/files where trim whitespace is not desired
+[*.md]
+trim_trailing_whitespace = false
+insert_final_newline = true
+
+# Makefiles
+[Makefile]
+indent_style = tab
+indent_size = 4       # Indicação de tamanho de tab para exibição em alguns editores
+trim_trailing_whitespace = false
+
+# Makefile extensions
+[*.mk]
+indent_style = tab
+indent_size = 4
+trim_trailing_whitespace = false
+
+
+

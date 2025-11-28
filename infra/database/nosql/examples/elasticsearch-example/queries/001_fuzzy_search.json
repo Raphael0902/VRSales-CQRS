@@ -1,0 +1,24 @@
+{
+  "name": "Generic Fuzzy Multi-Match Search",
+  "description": "This query, based on ElasticsearchSearchRepository.cs, demonstrates a flexible search across multiple fields. It's ideal for a general-purpose search bar where a user's query should be checked against several attributes of a document. The `fuzziness: AUTO` setting is particularly useful as it helps correct for typos and small mistakes in the user's query, improving the user experience.",
+  "method": "POST",
+  "path": "/your-index-*/_search",
+  "body": {
+    "from": 0,
+    "size": 10,
+    "query": {
+      "multi_match": {
+        "query": "search term with typo",
+        "fields": ["field_one", "field_two^2", "another_field.*"],
+        "fuzziness": "AUTO",
+        "type": "best_fields"
+      }
+    },
+    "highlight": {
+      "fields": {
+        "field_one": {},
+        "field_two": {}
+      }
+    }
+  }
+}

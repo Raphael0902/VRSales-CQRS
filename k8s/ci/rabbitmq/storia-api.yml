@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storia-api
+  namespace: storia-ci-rabbitmq
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storia-api
+  template:
+    metadata:
+      labels:
+        app: storia-api
+    spec:
+      containers:
+      - name: storia-api
+        image: storia-api-ci-rabbitmq
+        imagePullPolicy: Never # Assumes local image
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Development"
+        - name: RABBITMQ_USER
+          valueFrom:
+            secretKeyRef:
+              name: rabbitmq-credentials
+              key: RABBITMQ_USER
+        - name: RABBITMQ_PASS
+          valueFrom:
+            secretKeyRef:
+              name: rabbitmq-credentials
+              key: RABBITMQ_PASS
+        - name: MessageBroker__Provider
+          value: "RabbitMQ"
+        - name: MessageBroker__RabbitMQ__HostName
+          value: "rabbitmq"
+        - name: MessageBroker__RabbitMQ__UserName
+          value: "$(RABBITMQ_USER)"
+        - name: MessageBroker__RabbitMQ__Password
+          value: "$(RABBITMQ_PASS)"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: storia-api
+  namespace: storia-ci-rabbitmq
+spec:
+  selector:
+    app: storia-api
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+  type: LoadBalancer

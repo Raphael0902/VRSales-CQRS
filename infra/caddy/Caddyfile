@@ -1,0 +1,44 @@
+# -----------------------------------------------------------------------------
+# Caddyfile Example for a Reverse Proxy
+#
+# This is a template configuration for proxying requests to a backend API.
+# Caddy automatically handles HTTPS for public domain names.
+# You will need to replace the placeholder values with your actual settings.
+# -----------------------------------------------------------------------------
+
+# TODO: Replace with your public-facing domain name.
+your-api.your-domain.com {
+
+    # --- Route for the API ---
+    # The 'handle_path' directive matches a URL prefix, strips it,
+    # and forwards the rest of the request to the backend.
+    #
+    # TODO: Replace '/your-api-prefix/*' with the public path to your API.
+    handle_path /your-api-prefix/* {
+        # TODO: Replace with the internal hostname/IP and port of your backend API service.
+        # Example: http://localhost:5000 or http://api-container-name:8080
+        reverse_proxy backend-api-hostname:8080
+    }
+
+    # --- Route for the Root ---
+    # Redirects requests from the root URL to the API documentation.
+    #
+    # TODO: Update the path to point to your API's documentation.
+    handle / {
+        redir /your-api-prefix/swagger 301
+    }
+
+    # --- Logging (Optional, but recommended for production) ---
+    # Uncomment to enable logging.
+    # log {
+    #     output file /var/log/caddy/access.log
+    #     format console
+    # }
+
+    # --- Custom TLS (Optional) ---
+    # Caddy handles this automatically for public domains. Use this only if you
+    # need to provide your own certificates.
+    #
+    # TODO: Provide the correct paths to your SSL certificate and private key.
+    # tls /path/to/your/fullchain.pem /path/to/your/privkey.key
+}

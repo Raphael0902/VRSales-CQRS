@@ -1,0 +1,10 @@
+<Project>
+  <!--
+      This file provides an extension point for custom build logic.
+      It is imported automatically by the .NET SDK at the end of the build process.
+      You can define custom targets here to run after build, publish, etc.
+  -->
+  <Target Name="PrintBuildInfo" BeforeTargets="Build">
+      <Message Text="Building project: $(MSBuildProjectName) | TargetFramework: $(TargetFramework)" Importance="high" />
+  </Target>
+</Project>
