@@ -20,7 +20,7 @@ jobs:
           cache-dependency-path: Client/cli/go.sum
 
       - name: Lint
-        uses: golangci/golangci-lint-action@v4
+        uses: golangci/golangci-lint-action@v9
         with:
           version: latest
           working-directory: Client/cli
